@@ -1,3 +1,4 @@
+from odoo import _
 from odoo.http import request
 
 from odoo.addons.website_sale.controllers.main import WebsiteSale
@@ -9,3 +10,16 @@ class TGWebsiteSale(WebsiteSale):
         if not request.env.user._is_public() and "email" in req:
             req.remove("email")
         return req
+
+    def _get_shop_payment_errors(self, order):
+        errors = super()._get_shop_payment_errors(order)
+        if not order.partner_id.barcode and any(
+            order.mapped("order_line.product_id.is_partner_barcode_required")
+        ):
+            errors.append(
+                (
+                    _("Sorry, we cannot confirm your order"),
+                    _("Barcode is not set in your profile"),
+                )
+            )
+        return errors
