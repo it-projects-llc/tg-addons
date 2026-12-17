@@ -17,6 +17,9 @@
   * Added "actions -> Show customer journals".
     Visible only for users with enabled accounting features
 
+* Denies cart payment, if cart contains product with enabled "Is Partner Barcode Required"
+  and customer does not have barcode set
+
 Credits
 =======
 

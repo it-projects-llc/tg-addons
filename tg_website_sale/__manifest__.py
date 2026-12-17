@@ -9,6 +9,7 @@
         "website_sale",
     ],
     "data": [
+        "views/product_views.xml",
         "views/templates.xml",
         "views/website_views.xml",
     ],
