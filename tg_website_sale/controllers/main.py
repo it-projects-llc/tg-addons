@@ -11,15 +11,19 @@ class TGWebsiteSale(WebsiteSale):
             req.remove("email")
         return req
 
-    def _get_shop_payment_errors(self, order):
-        errors = super()._get_shop_payment_errors(order)
+    def _get_shop_payment_values(self, order, **kwargs):
+        values = super()._get_shop_payment_values(order, **kwargs)
+        warnings = []
+
         if not order.partner_id.barcode and any(
             order.mapped("order_line.product_id.is_partner_barcode_required")
         ):
-            errors.append(
+            warnings.append(
                 (
-                    _("Sorry, we cannot confirm your order"),
                     _("Barcode is not set in your profile"),
+                    _("Please contact support for details"),
                 )
             )
-        return errors
+
+        values["warnings"] = warnings
+        return values

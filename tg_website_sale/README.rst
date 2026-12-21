@@ -21,8 +21,28 @@
   * Added "actions -> Show customer journals".
     Visible only for users with enabled accounting features
 
-* Denies cart payment, if cart contains product with enabled "Is Partner Barcode Required"
-  and customer does not have barcode set
+Partner barcode requirement for product
+---------------------------------------
+
+- Create or open existing product
+
+- Make sure, it can be sold and it is published
+
+- In "Sales" tab, "eCommerce Shop" section enable "Is Partner Barcode Required" and save
+
+- In ``Website`` -> ``eCommerce`` -> ``Customers`` find contact of your customer contact, and wipe barcode
+
+- In eCommerce shop (``/shop``) add this product to cart
+
+- Go to payment page (``/shop/payment``)
+
+- RESULT: you will see warning about empty barcode
+
+- In ``Website`` -> ``eCommerce`` -> ``Customers`` find contact of your customer contact, and input non-empty barcode
+
+- Go back to payment page (``/shop/payment``)
+
+- RESULT: previous warning will disappear
 
 Credits
 =======
