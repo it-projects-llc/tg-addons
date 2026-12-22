@@ -20,8 +20,10 @@ class TGWebsiteSale(WebsiteSale):
         ):
             warnings.append(
                 (
-                    _("Barcode is not set in your profile"),
-                    _("Please contact support for details"),
+                    _("There is no barcode linked to your profile"),
+                    _(
+                        "If you are already on-site and have a wristband, please contact Hub service for assistance otherwise you can proceed and complete the order."  # noqa: E501
+                    ),
                 )
             )
 
