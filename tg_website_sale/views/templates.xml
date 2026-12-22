@@ -10,4 +10,19 @@
             >#{error.get('phone') and 'o_has_error'} #{mode[0] == 'new' and 'col-lg-6' or 'col-lg-12'} mb-2</attribute>
         </xpath>
     </template>
+
+    <template id="payment" inherit_id="website_sale.payment">
+        <xpath expr="//div[@t-if='errors']" position="after">
+            <div class="col-12" t-if="warnings">
+                <t t-foreach="warnings" t-as="warning">
+                    <div class="alert alert-warning" t-if="warning" role="alert">
+                        <h4>
+                            <t t-esc="warning[0]" />
+                        </h4>
+                        <t t-esc="warning[1]" />
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </template>
 </odoo>
