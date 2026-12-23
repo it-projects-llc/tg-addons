@@ -37,7 +37,7 @@ class SaleOrder(models.Model):
                             expected_end_date=expected_end_date,
                             description_from_expected=line_with_expected.display_name,
                             given_end_date=end_date,
-                            description_from_givem=line.display_name,
+                            description_from_given=line.display_name,
                         )
                     )
 
