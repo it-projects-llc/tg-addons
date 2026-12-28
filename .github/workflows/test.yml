@@ -57,8 +57,26 @@ jobs:
       - uses: actions/checkout@v3
         with:
           persist-credentials: false
-      - name: Clone enterprise
-        run: git clone http://git.dev.it-projects.info/enterprise.git -b 17.0 --depth 1
+      - name: Check that the CI key is available
+        env:
+          SSH_KEY: ${{ secrets.ITP_BOT_PRIVATE_KEY }}
+        run: |
+          if [ -z "$SSH_KEY" ]; then
+            echo "::error::ITP_BOT_PRIVATE_KEY is missing."
+            exit 1
+          fi
+      - name: Install SSH client (required by ssh-key in actions/checkout)
+        run: command -v ssh || (apt-get update -qq && apt-get install -qq -y --no-install-recommends openssh-client)
+      # To add another repository: copy this step, change repository, ref and path,
+      # then add the path to ADDONS_PATH above.
+      - name: Checkout enterprise
+        uses: actions/checkout@v4
+        with:
+          repository: odoo/enterprise
+          ref: "17.0"
+          path: enterprise
+          ssh-key: ${{ secrets.ITP_BOT_PRIVATE_KEY }}
+          persist-credentials: false
       - name: Install addons and dependencies
         run: oca_install_addons
       - name: Check licenses
