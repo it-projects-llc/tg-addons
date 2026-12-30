@@ -11,6 +11,7 @@
         "portal_event_tickets",
         "payment_custom",
         "partner_email_check",
+        "pos_debt_notebook",
     ],
     "data": [],
     "demo": [],
